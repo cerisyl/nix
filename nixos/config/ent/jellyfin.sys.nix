@@ -1,6 +1,6 @@
 { myHostname, ... }:
 if (myHostname == "astore") then {
-  services.jellyfin.enable = {
+  services.jellyfin = {
     enable        = true;
     openFirewall  = true;
   };
