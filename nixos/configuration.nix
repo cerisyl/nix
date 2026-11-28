@@ -92,7 +92,7 @@ in {
       ceri = {
         isNormalUser  = true;
         shell         = pkgsUnstable.zsh;
-        extraGroups   = [ "wheel" "input" "networkmanager" "deluge" "libvirtd" "share" ];
+        extraGroups   = [ "wheel" "input" "networkmanager" "deluge" "jellyfin" "libvirtd" "share" ];
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMbifXjZuftTzyhVQwVZ0KuC2B2i7lUXDl5R9AyCosj ceri"
         ];
@@ -103,7 +103,7 @@ in {
         isSystemUser  = true;
         shell         = pkgsUnstable.zsh;
         group         = "share";
-        extraGroups   = [ "deluge" ];
+        extraGroups   = [ "deluge" "jellyfin" ];
       };
     } else {});
   };
