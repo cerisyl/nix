@@ -52,6 +52,17 @@
         "breadcrumbs.enabled"       = false;
         "workbench.browser.showInTitleBar" = false;
 
+        # Search settings
+        "search.exclude" = {
+          "**/node_modules"         = true;
+          "**/bower_components"     = true;
+          "**/*.code-search"        = true;
+          "**/*.lock"               = true;
+          "**/*.svg"                = true;
+          "dist"                    = true;
+          "tmp"                     = true;
+        };
+
         # Terminal settings
         "terminal.integrated.fontSize"        = 14;
         "terminal.integrated.fontWeight"      = 400;
@@ -63,7 +74,11 @@
         "git.confirmSync"       = false;
 
         # Language settings
-        "svelte.enable-ts-plugin"           = true;
+        "svelte.enable-ts-plugin"                 = true;
+        "workbench.editor.customLabels.enabled"   = true;
+        "workbench.editor.customLabels.patterns"  = {
+          "**/routes/**/+page.svelte" = "\${dirname}";
+        };
 
         # Misc.
         "security.workspace.trust.enabled"  = false;
