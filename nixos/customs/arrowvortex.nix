@@ -8,7 +8,7 @@
   aubio, ffmpeg, freetype, iir1, libmad, libogg, libGL, sdl3, stb, libvorbis
 }: let
   name    = "arrowvortex";
-  version = "8b5eba13864782388e5c5ea5f7c20196c369d2d5";
+  version = "v1.1.0";
 in stdenv.mkDerivation rec {
   inherit name version;
   arch = "amd64";
@@ -25,8 +25,8 @@ in stdenv.mkDerivation rec {
   src = fetchFromGitHub {
     owner = "uvcat7";
     repo  = name;
-    rev   = version;
-    hash  = "sha256-l1iDjY5cw6J5igzbw75bojotyCsGCbtLajgNQUkYUyo=";
+    tag   = version;
+    hash  = "sha256-D+15yLcuxtUVlkPQMtxuRy/sNZlM9w7+eNkFfXqS3I8=";
   };
 
   cmakeFlags = [
