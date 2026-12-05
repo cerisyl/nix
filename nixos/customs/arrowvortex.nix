@@ -3,12 +3,12 @@
   alsa-lib, fribidi, pulseaudio, libX11, libxext, libxrandr, libXcursor,
   libXfixes, libXi, libXScrnSaver, libXtst, dbus, ibus, systemd, mesa,
   libxkbcommon, vulkan-headers, vulkan-loader, wayland, wayland-protocols,
-  libdrm, libusb1, libdecor, pipewire, libthai, liburing,
+  libdrm, libusb1, libdecor, pipewire, libthai, liburing, clang-tools,
   cmake, ninja, pkg-config,
   aubio, ffmpeg, freetype, iir1, libmad, libogg, libGL, sdl3, stb, libvorbis
 }: let
   name    = "arrowvortex";
-  version = "v1.1.0";
+  version = "1.1.0-mp";
 in stdenv.mkDerivation rec {
   inherit name version;
   arch = "amd64";
@@ -17,16 +17,16 @@ in stdenv.mkDerivation rec {
     alsa-lib fribidi pulseaudio libX11 libxext libxrandr libXcursor
     libXfixes libXi libXScrnSaver libXtst dbus ibus systemd mesa
     libxkbcommon vulkan-headers vulkan-loader wayland wayland-protocols
-    libdrm libusb1 libdecor pipewire libthai liburing
+    libdrm libusb1 libdecor pipewire libthai liburing clang-tools
     # vcpkg deps
     aubio ffmpeg freetype iir1 libmad libogg libGL sdl3 stb libvorbis
   ];
 
   src = fetchFromGitHub {
-    owner = "uvcat7";
-    repo  = name;
+    owner = "Cuckson"; #"uvcat7"
+    repo  = "arrowvortex-together"; #name;
     tag   = version;
-    hash  = "sha256-D+15yLcuxtUVlkPQMtxuRy/sNZlM9w7+eNkFfXqS3I8=";
+    hash  = "sha256-7mKCIWnCM3Aq34IwYG10dV1zd2kLGCtUR7npXNI59PI=";
   };
 
   cmakeFlags = [
@@ -44,7 +44,7 @@ in stdenv.mkDerivation rec {
       'find_package(Aubio CONFIG NAMES aubio Aubio)' \
       'find_package(Aubio MODULE)'
     substituteInPlace CMakeLists.txt --replace-fail \
-      'set(CMAKE_CXX_CLANG_TIDY "clang-tidy;''${tidy_flags}''${tidy_extra}-p=build")' \
+      'set(CMAKE_CXX_CLANG_TIDY "''${CLANG_TIDY_EXE};''${tidy_flags}''${tidy_extra}-p=build")' \
       ""
   '';
 

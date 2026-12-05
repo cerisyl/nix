@@ -105,11 +105,14 @@
       wolfram = "wolframalpha";
 
       # Package management
-      rebuild = ''nh os switch && xfce4-panel -r'';
-      # (cat ~/.switch.log | grep --color error && false))'';
-      rbl     = "rebuild";
-      upgrade = ''cd ~/.nix && (sudo nix flake update && git commit -am "bump: flake [$(date --rfc-3339 date)]" && rebuild)'';
-      homelog = "journalctl -xe --unit home-manager-ceri";
+      rebuild     = "nh os switch && xfce4-panel -r";
+      rebuild-dry = "nh os switch --dry";
+      rebuild-alt = "sudo nixos-rebuild switch --flake ~/.nix/.";
+      rbl         = "rebuild";
+      rbldry      = "rebuild-dry";
+      rbla        = "rebuild-alt";
+      upgrade     = ''cd ~/.nix && (sudo nix flake update && git commit -am "bump: flake [$(date --rfc-3339 date)]" && rebuild)'';
+      homelog     = "journalctl -xe --unit home-manager-ceri";
 
       # Virtual machine + GPU management
       looking-glass = "looking-glass-client -s -m 97 -F";
