@@ -150,6 +150,9 @@ in {
     pkgsUnstable.nerd-fonts.jetbrains-mono
     pkgs.inter
     pkgs.roboto
+    pkgs.unifont
+    pkgs.noto-fonts
+    pkgs.noto-fonts-lgc-plus
     pkgs.noto-fonts-cjk-sans
     pkgs.noto-fonts-color-emoji
     (pkgs.callPackage ./fonts.nix {}) # custom fonts

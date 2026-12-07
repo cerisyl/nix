@@ -111,6 +111,7 @@ ln... | * | discord
 ln... | * | telegram-desktop
 
 # tools: Mixed tools + utilities; typically lesser-used.
+ln..e | * | anomaly-hex
 l.a.e |   | dd_rescue
 ln... | * | discordchatexporter-desktop
 l...e |   | dmg2img
@@ -132,6 +133,7 @@ lname |   | qdiskinfo
 l.a.e |   | rclone
 ln..e | * | remmina
 l.... |   | rubyripper
+l.... |   | scrcpy
 lname |   | tesseract
 l.a.e |   | testdisk
 ln... |   | wineWow64Packages.full
