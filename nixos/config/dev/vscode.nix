@@ -23,6 +23,9 @@
         mechatroner.rainbow-csv
         svelte.svelte-vscode
         tomoki1207.pdf
+        mads-hartmann.bash-ide-vscode
+        quicktype.quicktype
+        tyriar.sort-lines
         # --- packages below this line do not exist in nixpkgs ----
         # jeff-hykin.better-shellscript-syntax
         # mrmlnc.vscode-json5
@@ -30,6 +33,15 @@
         # syler.sass-indented
         # sysoev.language-stylus
         # fms-cat.xml-stepmania
+        # wwm.better-align
+        # qcz.text-power-tools
+      ];
+      keybindings = [
+        # wwm.better-align
+        { key="ctrl+cmd+="; command="wwm.aligncode"; when="editorTextFocus && !editorReadonly"; }
+        # tyriar.sort-lines
+        { key="f9"; command="-sortLines.sortLines"; when="editorTextFocus"; }
+        { key="f9"; command="sortLines.sortLinesCaseInsensitive"; when="editorTextFocus"; }
       ];
       userSettings = {
         # Theme/UI settings
@@ -49,6 +61,7 @@
         "editor.fontLigatures"      = true;
         "editor.renderWhitespace"   = "trailing";
         "editor.selectionClipboard" = false;
+        "editor.linkedEditing"      = true;
         "breadcrumbs.enabled"       = false;
         "workbench.browser.showInTitleBar" = false;
 
