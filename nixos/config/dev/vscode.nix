@@ -33,15 +33,15 @@
         # syler.sass-indented
         # sysoev.language-stylus
         # fms-cat.xml-stepmania
-        # wwm.better-align
+        # chouzz.vscode-better-align
         # qcz.text-power-tools
       ];
       keybindings = [
-        # wwm.better-align
-        { key="ctrl+cmd+="; command="wwm.aligncode"; when="editorTextFocus && !editorReadonly"; }
+        # chouzz.vscode-better-align
+        { key="ctrl+cmd+="; command="vscode-better-align.align"; when="editorTextFocus && !editorReadonly"; }
         # tyriar.sort-lines
-        { key="f9"; command="-sortLines.sortLines"; when="editorTextFocus"; }
-        { key="f9"; command="sortLines.sortLinesCaseInsensitive"; when="editorTextFocus"; }
+        { key="f9"; command="-tyriar.sortLines.sortLines"; when="editorTextFocus"; }
+        { key="f9"; command="tyriar.sortLines.sortLinesCaseInsensitive"; when="editorTextFocus"; }
       ];
       userSettings = {
         # Theme/UI settings
