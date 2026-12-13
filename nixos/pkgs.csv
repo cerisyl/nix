@@ -60,6 +60,7 @@ ln... |   | reaper
 
 # dev : Development tools.
 lna.e | * | bun
+ln..e | * | google-lighthouse
 lna.e |   | nil
 lna.e |   | nixd
 ln..e | * | nodejs_26

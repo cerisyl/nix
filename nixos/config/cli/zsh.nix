@@ -23,6 +23,9 @@
       fi
       source ${pkgMap.zinit}/share/zinit/zinit.zsh
 
+      # export paths
+      ${if builtins.hasAttr "bun" pkgMap then "export PATH=\"~/.cache/.bun/bin:$PATH\"" else ""}
+
       # Search engines
       ZSH_WEB_SEARCH_ENGINES=(
         netid "https://my.engr.illinois.edu/usersearch/index.asp?search="
