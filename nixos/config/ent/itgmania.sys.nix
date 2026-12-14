@@ -1,5 +1,5 @@
 { myHostname, pkgs, ... }:
-if (myHostname == "lux" && myHostname == "nova") then {
+if (myHostname == "lux" || myHostname == "nova") then {
   services.udev.packages = [
     (pkgs.writeTextFile {
       name = "00-teensy-rules";
