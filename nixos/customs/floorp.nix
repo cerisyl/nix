@@ -1,11 +1,18 @@
 # have to use patchelfUnstable to support --no-clobber-old-sections
 {
   lib, stdenv, fetchurl, wrapGAppsHook3, autoPatchelfHook, alsa-lib, curl,
-  dbus-glib, gtk3, libXtst, libva, pciutils, pipewire, adwaita-icon-theme,
-  patchelfUnstable, writeText
+  dbus-glib, gtk3, libxtst, libva, pciutils, pipewire, adwaita-icon-theme,
+  patchelfUnstable, writeText, makeWrapper,
+  ffmpeg_7, libglvnd, libgbm, udev, vulkan-loader, libnotify,
+  libxscrnsaver, cups, libpulseaudio, libkrb5,
 }: let
   binaryName = "floorp";
   version = "12.21.6";
+
+  runtimeLibs = [ 
+    ffmpeg_7 libglvnd libgbm udev libva vulkan-loader libnotify
+    libxscrnsaver cups curl pciutils pipewire libpulseaudio libkrb5
+  ];
 
   policies = {
     DisableAppUpdate = true;
@@ -22,11 +29,10 @@ in stdenv.mkDerivation (finalAttrs: {
     sha256  = "831699e2a04b7a1eefac12740f7b696536b78b32e314daa24c58fe9a81d212e3";
   };
 
-  nativeBuildInputs   = [ wrapGAppsHook3 autoPatchelfHook patchelfUnstable ];
-  buildInputs         = [ gtk3 adwaita-icon-theme alsa-lib dbus-glib libXtst ];
-  runtimeDependencies = [ curl pciutils libva.out ];
+  nativeBuildInputs   = [ wrapGAppsHook3 autoPatchelfHook patchelfUnstable makeWrapper ];
+  buildInputs         = [ gtk3 adwaita-icon-theme alsa-lib dbus-glib libxtst ];
 
-  appendRunpaths      = [ "${pipewire}/lib"];
+  appendRunpaths      = map (p: "${lib.getLib p}/lib") runtimeLibs;
 
   # Firefox uses "relrhack" to manually process relocations from a fixed offset
   patchelfFlags = [ "--no-clobber-old-sections" ];
@@ -40,9 +46,12 @@ in stdenv.mkDerivation (finalAttrs: {
     # it's disabled, so remove these unused files
     rm -v updater icons/updater.png updater.ini update-settings.ini
 
-    mkdir -p "$prefix/lib" "$prefix/bin"
-    cp -r . "$prefix/lib/floorp-bin-${version}"
-    ln -s "$prefix/lib/floorp-bin-${version}/floorp" "$out/bin/${binaryName}"
+    mkdir -p "$out/lib" "$out/bin"
+    cp -r . "$out/lib/floorp-bin-${version}"
+    wrapProgram "$out/lib/floorp-bin-${version}/floorp" \
+      --set MOZ_LEGACY_PROFILES 1 \
+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
+    ln -s "$out/lib/floorp-bin-${version}/floorp" "$out/bin/floorp"
 
     # See: https://github.com/mozilla/policy-templates/blob/master/README.md
     mkdir -p "$out/lib/floorp-bin-${version}/distribution";
@@ -52,21 +61,19 @@ in stdenv.mkDerivation (finalAttrs: {
   '';
 
   passthru = {
-    inherit binaryName;
+    inherit binaryName gtk3;
     applicationName = "Floorp";
     libName = "floorp-bin-${version}";
-    ffmpegSupport = true;
-    gssSupport = true;
-    gtk3 = gtk3;
+    withFFmpeg = true;
+    withGSSAPI = true;
   };
 
   meta = with lib; {
     changelog = "https://blog.floorp.app/en/release/${version}.html";
     description = "Fork of Firefox that seeks balance between versatility, privacy and web openness";
     homepage = "https://floorp.app/";
-    license = with licenses; [ mpl20 mit ];  # https://github.com/Floorp-Projects/Floorp#-floorp-license-notices-
-    platforms = platforms.linux;
-    hydraPlatforms = [ ];
+    license = licenses.mpl2;
+    platforms = [ "x86_64-linux" ];
     #maintainers = with maintainers; [ cerisyl ];
     mainProgram = "floorp";
     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
