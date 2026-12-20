@@ -35,7 +35,7 @@ ln..e |   | birdtray
 lname | @ | ceri-themes
 l.... |   | ungoogled-chromium |-> Specifically for WebFSR
 lname | * | engrampa
-lname |   | floorp-bin
+lname | @ | floorp
 lname | * | font-manager
 lname | * | keepassxc
 lname | * | kitty
@@ -121,7 +121,6 @@ ln... |   | freac
 ln... |   | handbrake
 lname |   | imagemagick
 ln... | * | imgbrd-grabber
-ln... |   | jmtpfs
 l.a.e |   | jpeginfo
 ln..e |   | libreoffice-fresh
 ln..e |   | meld
@@ -159,7 +158,7 @@ lname |   | haskellPackages.greenclip
 lname |   | networkmanager
 lname |   | networkmanagerapplet
 lname |   | plymouth
-lname |   | pulseaudio
+lname |   | pipewire
 lname | * | rofi
 lname |   | rofimoji
 lname |   | volctl

@@ -8,7 +8,7 @@
     excludePackages = [ pkgs.xterm ];
   };
 
-  nixpkgs.config.pulseaudio = true;
+  services.pipewire.enable = true;
   services.displayManager.defaultSession = "xfce";
   environment.xfce.excludePackages = with pkgs.xfce // pkgs; [
 		mousepad

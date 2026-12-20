@@ -54,7 +54,9 @@
   # Also spawn an object to use in loading proper packages in config
   pkgMap = builtins.listToAttrs (map (entry:
     if entry.isUnstable == true
-    then { name = entry.pkg; value = libutils.getAttrByStr pkgsUnstable entry.pkg; }
+      then { name = entry.pkg; value = libutils.getAttrByStr pkgsUnstable entry.pkg; }
+    else if entry.isCustom == true
+      then { name = entry.pkg; value = pkgs.callPackage ./customs/${entry.pkg}.nix {}; }
     else { name = entry.pkg; value = libutils.getAttrByStr pkgs entry.pkg; }
   ) enabledPkgs);
 in {

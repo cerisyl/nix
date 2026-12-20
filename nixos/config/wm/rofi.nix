@@ -2,23 +2,23 @@
   programs.rofi = {
     enable    = true;
     package   = pkgMap.rofi;
-    terminal  = "kitty";
     # Grid config (used in place as base theme, imports rofi.rasi)
     theme     = (getThemeFile "rofi.rasi");
-    extraConfig = {
-      modi              = "drun,recursivebrowser";
-      show-icons        = true;
-      icon-theme        = "${theme}-icons";
+    settings  = {
+      terminal            = "kitty";
+      modi                = "drun,recursivebrowser";
+      show-icons          = true;
+      icon-theme          = "${theme}-icons";
       drun-display-format = "{name}";
-      hover-select      = true;
-      scrollbar         = true;
-      me-select-entry   = "";
-      me-accept-entry   = [ "MousePrimary" "MouseSecondary" "MouseDPrimary" ];
-      run-shell-command = "kitty --hold {cmd}";
-      kb-cancel         = "Escape,Super_L";
-      recursivebrowser  = {
-        directory       = homedir;
-        filter-regex    = ''.*([Gg]ames|node_modules|[Cc]ache|\.(nix|local|icons|steam|wine)).*'';
+      hover-select        = true;
+      scrollbar           = true;
+      me-select-entry     = "";
+      me-accept-entry     = [ "MousePrimary" "MouseSecondary" "MouseDPrimary" ];
+      run-shell-command   = "kitty --hold {cmd}";
+      kb-cancel           = "Escape,Super_L";
+      recursivebrowser = {
+        directory     = homedir;
+        filter-regex  = ''.*([Gg]ames|node_modules|[Cc]ache|\.(nix|local|icons|steam|wine)).*'';
       };
     };
   };

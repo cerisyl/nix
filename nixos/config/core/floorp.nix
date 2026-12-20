@@ -131,7 +131,7 @@
 in {
   programs.floorp = {
     enable  = true;
-    package = pkgMap.floorp-bin;
+    package = pkgMap.floorp;
     profiles.main = {
       id = 0;
       settings = defaultSettings;
