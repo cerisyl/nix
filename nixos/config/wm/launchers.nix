@@ -123,7 +123,7 @@
     # tools
     (custom "ln..e"   "Word"                  "writer"                          "libreoffice --writer"                                  "ceri-word")
     (custom "ln..e"   "Excel"                 "calc"                            "libreoffice --calc"                                    "ceri-excel")
-    (custom "ln..e"   "Wine"                  "wine"                            true                                                    true)
+    (custom "ln..e"   "Wine"                  "wine"                            ''env "WINEPREFIX=${homedir}/.wine" wine start %f''     true)
     # util
     (custom "ln..."   "Discord Chat Exporter" "discordchatexporter"             true                                                    "ceri-cord")
     # vm

@@ -15,7 +15,7 @@ in pkgs.stdenv.mkDerivation {
   src = builtins.fetchurl {
     name = "ceri-themes";
     url = "https://www.dropbox.com/scl/fo/lym7a5h68pxibl2fwkl4r/AObWCCVHSwMMA6YnJHckmzo?rlkey=99g6a54rq8gjkp3gzy2zleda5&st=o27idbom&dl=1";
-    sha256 = "1lf8bfc1qqkd37kcyjzlxwyzc0kffsx59n3la12ggly4dyppwhm4";
+    sha256 = "1bqa1d7f5pxvq2v02bwa78fxz2l1sbp5w5zs0swrzndvc5d1i4k4";
   };
   unpackPhase = ''
     unzip -qq $src -x / -d /tmp/themes
