@@ -165,7 +165,7 @@ in {
     experimental-features = [ "nix-command" "flakes" ];
   };
 
-  # Disable documentation, since it breaks in 26.05
+  # Disable documentation, since it breaks in 26.05+
   documentation.doc.enable = false;
 
   # NEVER EVER CHANGE THIS.

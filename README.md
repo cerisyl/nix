@@ -1,5 +1,5 @@
 # ceri's nix
-[![NixOS](https://img.shields.io/badge/NixOS-26.05-blue.svg?logo=NixOS&logoColor=white)](https://nixos.org)
+[![NixOS](https://img.shields.io/badge/NixOS-26.11-blue.svg?logo=NixOS&logoColor=white)](https://nixos.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 
 this is my multi-host configuration for NixOS! it provides stable, unstable, and user-defined packages, along with configurations, themes, and Home Manager support. currently, it is in active use across both my personal and work systems.
