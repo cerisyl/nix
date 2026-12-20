@@ -93,11 +93,12 @@
     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "calc.desktop";
     # windows executables
     "application/vnd.microsoft.portable-executable" = "wine.desktop";
-    "application/x-msdownload" = "wine.desktop";
+    "application/x-msdownload"                      = "wine.desktop";
     # misc applications
     "x-scheme-handler/discord"      = "discord.desktop";
     "x-scheme-handler/magnet"       = "deluge.desktop";
     "application/x-fadein-document" = "fadein.desktop";
+    "inode/directory"               = "xfce4-file-manager.desktop";
   };
 in {
   xdg.mimeApps = {

@@ -137,8 +137,8 @@ l.... |   | rubyripper
 l.... |   | scrcpy
 lname |   | tesseract
 l.a.e |   | testdisk
-ln... |   | wineWow64Packages.full
-ln... |   | winetricks
+ln..e |   | wineWow64Packages.full
+ln..e |   | winetricks
 lname |   | xcolor
 ln... | * | yt-dlg
 ln... | * | yt-dlp

@@ -123,6 +123,7 @@
     # tools
     (custom "ln..e"   "Word"                  "writer"                          "libreoffice --writer"                                  "ceri-word")
     (custom "ln..e"   "Excel"                 "calc"                            "libreoffice --calc"                                    "ceri-excel")
+    (custom "ln..e"   "Wine"                  "wine"                            true                                                    true)
     # util
     (custom "ln..."   "Discord Chat Exporter" "discordchatexporter"             true                                                    "ceri-cord")
     # vm
@@ -132,7 +133,7 @@
     (custom "lname"   "File Manager"          "xfce4-file-manager"              "exo-open --launch FileManager %u"                      "ceri-files")
     # ________________________________________________________________________________________________________________________________________________________________
     # projects
-    (custom "ln..."   "cering.dev"            "webdev"                          "codium ${codeSync}/cering_dev"                         "${codeSync}/cering_dev/static/img/favicon.svg")
+    (custom "ln..."   "cering.dev"            "webdev"                          "codium ${codeSync}/cering_dev"                         "${codeSync}/cering_dev/static/favicon.svg")
     (custom "ln..."   "neobudget"             "neobudget"                       "codium ${codeSync}/neobudget"                          "${codeSync}/neobudget/static/favicon.svg")
     (custom "lname"   "NixOS Config"          "nixconf"                         "codium ${homedir}/.nix"                                "ceri-start")
   ];
