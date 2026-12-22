@@ -1,4 +1,4 @@
-{ myHostname, ... }: let
+{ myHostname, lib, ... }: let
   # Define shares
   smbShares = if myHostname == "lux" then {
     home = {
@@ -37,7 +37,7 @@
     astore  = "enp0s31f6";
   };
 
-in if myHostname == "lux" || myHostname == "astore" then {
+in lib.optionalAttrs (myHostname == "lux" || myHostname == "astore") {
   services.samba = {
     enable = true;
     settings = {
@@ -49,4 +49,4 @@ in if myHostname == "lux" || myHostname == "astore" then {
       };
     } // smbShares;
   };
-} else {}
+}

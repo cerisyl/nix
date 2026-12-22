@@ -1,8 +1,8 @@
-{ myHostname, ... }:
-if (myHostname != "engrit" && myHostname != "astore") then {
+{ myHostname, lib, ... }:
+lib.optionalAttrs (myHostname != "engrit" && myHostname != "astore") {
   programs.steam = {
     enable = true;
     remotePlay.openFirewall       = true;
     dedicatedServer.openFirewall  = true;
   };
-} else {}
+}

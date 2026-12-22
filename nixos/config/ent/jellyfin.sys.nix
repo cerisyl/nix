@@ -1,7 +1,7 @@
-{ myHostname, ... }:
-if (myHostname == "astore") then {
+{ lib, myHostname, ... }:
+lib.optionalAttrs (myHostname == "astore") {
   services.jellyfin = {
     enable        = true;
     openFirewall  = true;
   };
-} else {}
+}

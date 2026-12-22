@@ -1,5 +1,5 @@
-{ myHostname, ... }:
-if myHostname != "astore" && myHostname != "medea" then {
+{ lib, myHostname, ... }:
+lib.optionalAttrs (myHostname != "astore" && myHostname != "medea") {
   programs.craftapps = {
     enable = true;
     apps = {
@@ -11,4 +11,4 @@ if myHostname != "astore" && myHostname != "medea" then {
       deckcraft.enable    = true;
     };
   };
-} else {}
+}

@@ -1,5 +1,5 @@
-{ pkgMap, ... }:
-if pkgMap ? "xnviewmp" then {
+{ lib, pkgMap, ... }:
+lib.optionalAttrs (pkgMap ? "xnviewmp") {
   home.file.".config/xnviewmp/xnview.ini".text = ''
     [Appearance]
     borderColor=38 38 38
@@ -556,4 +556,4 @@ if pkgMap ? "xnviewmp" then {
     maximumSaved=10
     recentSearches=@Invalid()
   '';
-} else {}
+}

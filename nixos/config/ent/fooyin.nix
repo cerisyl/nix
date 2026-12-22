@@ -1,5 +1,5 @@
-{ pkgMap, theme, getThemeFile, homedir, lib, ... }:
-if pkgMap ? "fooyin" then {
+{ pkgMap, lib, theme, getThemeFile, homedir, ... }:
+lib.optionalAttrs (pkgMap ? "fooyin") {
   home.file.".config/fooyin/layouts/${theme}.fyl".source = (getThemeFile "fooyin.fyl");
   home.file.".config/fooyin/fooyin.conf".text = ''
     [General]
@@ -156,4 +156,4 @@ if pkgMap ? "fooyin" then {
     NumSamples=4096
     ShowCursor=true
   '';
-} else {}
+}

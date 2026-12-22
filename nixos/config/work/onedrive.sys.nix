@@ -1,7 +1,7 @@
 { config, lib, pkgsUnstable, myHostname, ... }:
-if myHostname == "engrit" then {
+lib.optionalAttrs (myHostname == "engrit") {
   services.onedrive = {
     enable  = true;
     package = pkgsUnstable.onedrive;
   };
-} else {}
+}

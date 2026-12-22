@@ -205,7 +205,7 @@
   } // rofi "7" // tasklist "8" // separator "9" // clock "10" // genmon "11" else {};
 in {
   xfconf.settings.xfce4-panel = {
-    "panels"            = [ 1 ] ++ (if myHostname == "engrit" then [ 2 ] else [ ]);
+    "panels"            = [ 1 ] ++ lib.optional (myHostname == "engrit") 2;
     "panels/dark-mode"  = themeProps."${theme}".darkMode;
   } // mainPanel // extraPanel;
 }

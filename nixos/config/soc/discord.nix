@@ -1,5 +1,5 @@
-{ pkgMap, ... }:
-if pkgMap ? "vesktop" then {
+{ pkgMap, lib, ... }:
+lib.optionalAttrs (pkgMap ? "vesktop") {
   programs.nixcord = {
     enable = true;
 
@@ -35,4 +35,4 @@ if pkgMap ? "vesktop" then {
     #  };
     #};
   };
-} else {}
+}

@@ -1,5 +1,5 @@
-{ pkgMap, ... }:
-if pkgMap ? "arrowvortex" then {
+{ lib, pkgMap, ... }:
+lib.optionalAttrs (pkgMap ? "arrowvortex") {
   home.file.".config/arrowvortex/settings.txt".text = ''
     general {
       useMultithreading = yes
@@ -53,4 +53,4 @@ if pkgMap ? "arrowvortex" then {
     dialogs {
     }
   '';
-} else {}
+}

@@ -1,5 +1,5 @@
-{ config, myHostname, ... }:
-if myHostname == "lux" then {
+{ config, myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "lux") {
   # Enable OpenGL
   hardware.graphics.enable = true;
 
@@ -33,4 +33,4 @@ if myHostname == "lux" then {
       nvidiaBusId     = "PCI:1:0:0";
     };
   };
-} else {}
+}

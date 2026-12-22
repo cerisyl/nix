@@ -94,20 +94,24 @@ in {
       ceri = {
         isNormalUser  = true;
         shell         = pkgsUnstable.zsh;
-        extraGroups   = [ "wheel" "input" "networkmanager" "deluge" "jellyfin" "libvirtd" "share" ];
+        extraGroups   = [
+          "wheel" "input" "networkmanager" "share" ]
+          ++ lib.optional (pkgMap ? "deluge") "deluge"
+          ++ lib.optional (pkgMap ? "jellyfin") "jellyfin"
+          ++ lib.optional (pkgMap ? "qemu_full") "libvirtd";
         openssh.authorizedKeys.keys = [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICMbifXjZuftTzyhVQwVZ0KuC2B2i7lUXDl5R9AyCosj ceri"
         ];
       };
     # Only add mang as a secondary user on lux host
-    } // (if myHostname == "astore" then {
+    } // lib.optionalAttrs (myHostname == "astore") {
       mang = {
         isSystemUser  = true;
         shell         = pkgsUnstable.zsh;
         group         = "share";
         extraGroups   = [ "deluge" "jellyfin" ];
       };
-    } else {});
+    };
   };
 
   # Import/set home configuration

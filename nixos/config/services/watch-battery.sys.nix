@@ -1,5 +1,5 @@
-{ myHostname, ... }:
-if (myHostname == "nova" || myHostname == "engrit") then {
+{ myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "nova" || myHostname == "engrit") {
   systemd.user.services.watchbattery = {
     enable      = true;
     description = "Watch battery life";
@@ -12,4 +12,4 @@ if (myHostname == "nova" || myHostname == "engrit") then {
     };
     wantedBy = [ "default.target" ];
   };
-} else {}
+}

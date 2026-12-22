@@ -1,5 +1,5 @@
-{ myHostname, pkgs, ... }:
-if (myHostname == "lux" || myHostname == "nova") then {
+{ myHostname, pkgs, lib, ... }:
+lib.optionalAttrs (myHostname == "lux" || myHostname == "nova") {
   services.udev.packages = [
     (pkgs.writeTextFile {
       name = "00-teensy-rules";
@@ -15,4 +15,4 @@ if (myHostname == "lux" || myHostname == "nova") then {
       destination = "/etc/udev/rules.d/00-teensy.rules";
     })
   ];
-} else {}
+}

@@ -1,5 +1,5 @@
 { pkgMap, theme, getThemeFile, homedir, lib, ... }:
-if pkgMap ? "tauon" then {
+lib.optionalAttrs (pkgMap ? "tauon") {
   home.file.".local/share/TauonMusicBox/theme/${theme}.ttheme".source = (getThemeFile "tauon.ttheme");
   home.activation.tauonConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     config="${homedir}/.local/share/TauonMusicBox/tauon.conf"
@@ -176,4 +176,4 @@ if pkgMap ? "tauon" then {
       chart-font = "Monospace 10"     # Format is fontname + size. Default is Monospace 10
     EOF
   '';
-} else {}
+}

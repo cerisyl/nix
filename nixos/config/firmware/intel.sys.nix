@@ -1,5 +1,5 @@
-{ pkgs, myHostname, ... }:
-if myHostname == "engrit" then {
+{ pkgs, myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "engrit") {
   services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
   hardware = {
     graphics.enable = true;
@@ -12,4 +12,4 @@ if myHostname == "engrit" then {
       intel-media-driver
     ];
   };
-} else {}
+}

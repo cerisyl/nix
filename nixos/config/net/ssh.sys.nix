@@ -1,5 +1,5 @@
-{ myHostname, ... }:
-if myHostname == "lux" || myHostname == "astore" then {
+{ myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "lux" || myHostname == "astore") {
   services.openssh = {
     enable  = true;
     ports   = [ 50951 ];
@@ -13,4 +13,4 @@ if myHostname == "lux" || myHostname == "astore" then {
       PermitRootLogin = "no";
     };
   };
-} else {}
+}

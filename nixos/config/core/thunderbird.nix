@@ -1,4 +1,4 @@
-{ pkgMap, ... }: let
+{ lib, pkgMap, ... }: let
   # Shoutouts https://kb.mozillazine.org/About:config_entries
   defaultSettings = {
     # UI
@@ -12,7 +12,7 @@
     "intl.date_time.pattern_override.date_short" = "y MMM dd";
     "intl.date_time.pattern_override.time_short" = "hh:mmaaaaa";
   };
-in if pkgMap ? "thunderbird"  then {
+in lib.optionalAttrs (pkgMap ? "thunderbird") {
   programs.thunderbird = {
     enable  = true;
     package = pkgMap.thunderbird;
@@ -21,4 +21,4 @@ in if pkgMap ? "thunderbird"  then {
       settings  = defaultSettings;
     };
   };
-} else {}
+}

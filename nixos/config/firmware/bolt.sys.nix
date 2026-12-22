@@ -1,5 +1,5 @@
-{ pkgs, myHostname, ... }:
-if myHostname == "engrit" then {
+{ lib, pkgs, myHostname, ... }:
+lib.optionalAttrs (myHostname == "engrit") {
   services.dbus = {
     enable = true;
     packages = [ pkgs.bolt ];
@@ -8,4 +8,4 @@ if myHostname == "engrit" then {
     enable  = true;
     package = pkgs.bolt;
   };
-} else {}
+}

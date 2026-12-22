@@ -1,4 +1,4 @@
-{ pkgMap, myHostname, ... }: let
+{ lib, pkgMap, myHostname, ... }: let
 
   trayIcon = {
     aero    = "";
@@ -34,7 +34,7 @@
     ''
     else "");
 
-in if pkgMap ? "birdtray" then {
+in lib.optionalAttrs (pkgMap ? "birdtray") {
   home.file.".config/birdtray-config.json".text = ''
   {
     "accounts": [${accounts}],
@@ -82,4 +82,4 @@ in if pkgMap ? "birdtray" then {
     "common/startClosedThunderbird": false
   }
   '';
-} else {}
+}

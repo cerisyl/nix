@@ -51,14 +51,14 @@ the `default.nix` file also provides an `excludedFiles` set, where you can exclu
 if you are adding programs, it's also a good idea to wrap any configuration files in conditions:
 ```nix
 # remmina.nix
-{ pkgMap, myHostname, ... }:
-if myHostname == onlythishost { # or even myHostname != notthishost
+{ lib, pkgMap, ... }:
+lib.optionalAttrs (pkgMap ? <packagename>) {
   services.remmina = {
     enable  = true;
     package = pkgMap.remmina;
     # other configuration ...
   };
-} else {}
+}
 ```
 in the above snippet, note that a `pkgMap` attribute set is passed to the file, so we do not have to specify a specific nixpkgs branch.
 

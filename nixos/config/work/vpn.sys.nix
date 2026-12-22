@@ -1,5 +1,5 @@
 { config, lib, pkgsUnstable, myHostname, ... }:
-if myHostname == "nova" || myHostname == "engrit" then {
+lib.optionalAttrs (myHostname == "nova" || myHostname == "engrit") {
   networking.networkmanager = {
     plugins = with pkgsUnstable; [ networkmanager-openconnect ];
     ensureProfiles = {
@@ -21,4 +21,4 @@ if myHostname == "nova" || myHostname == "engrit" then {
       };
     };
   };
-} else {}
+}

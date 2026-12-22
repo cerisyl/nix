@@ -1,5 +1,5 @@
-{ pkgMap, ... }:
-if pkgMap ? "discordchatexporter-desktop" then {
+{ pkgMap, lib, ... }:
+lib.optionalAttrs (pkgMap ? "discordchatexporter-desktop") {
   home.file.".config/discordchatexporter/Settings.dat".text = ''
     {
       "IsUkraineSupportMessageEnabled": false,
@@ -20,4 +20,4 @@ if pkgMap ? "discordchatexporter-desktop" then {
       "LastAssetsDirPath": null
     }
   '';
-} else {}
+}

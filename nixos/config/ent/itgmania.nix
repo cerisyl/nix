@@ -1,4 +1,4 @@
-{ pkgs, pkgMap, homedir, zmod, datum, lib, myHostname, ... }: let
+{ pkgs, pkgMap, lib,homedir, zmod, datum, myHostname, ... }: let
   # Get commit shortstring
   zmodRev = "zmod_${builtins.substring 0 8 zmod.rev}";
   itgShare = if myHostname == "lux" then "/home/ceri/itg/play/songs-share/" else "";
@@ -32,7 +32,7 @@
     sed -i 's/GAY_MODE_ENABLED = false/GAY_MODE_ENABLED = true/' "$BG_ANIMATIONS/Datum/DatumOptions.lua"
     sed -i 's/GAY_MODE_SPEED = 40/GAY_MODE_SPEED = 30/' "$BG_ANIMATIONS/Datum/DatumOptions.lua"
   '';
-in if pkgMap ? "itgmania" then {
+in lib.optionalAttrs (pkgMap ? "itgmania") {
   home.file = {
     # Load latest zmod
     ".itgmania/Themes/${zmodRev}" = {
@@ -438,4 +438,4 @@ in if pkgMap ? "itgmania" then {
     mkdir -p "$noteskinDir"
     ${unzip} -qq -o "$patchDir/noteskins.zip" -d "$noteskinDir"
   '';
-} else {}
+}

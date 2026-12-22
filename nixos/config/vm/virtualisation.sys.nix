@@ -1,4 +1,4 @@
-{ ... }: {
+{ lib, myHostname, ... }: {
   virtualisation = {
     libvirtd = {
       enable = true;
@@ -17,7 +17,7 @@
       };
     };
     spiceUSBRedirection.enable = true;
-  };
+  } // lib.optionalAttrs (myHostname != "medea") { docker.enable = true; };
   services.spice-vdagentd.enable = true;
 
   # For looking-glass

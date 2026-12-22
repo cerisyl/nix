@@ -1,5 +1,5 @@
-{ pkgs, config, myHostname, ... }:
-if myHostname == "astore" then {
+{ pkgs, config, myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "astore") {
   sops.templates.frp = {
     mode = "0400";
     content = ''
@@ -39,4 +39,4 @@ if myHostname == "astore" then {
       };
     };
   };
-} else {}
+}

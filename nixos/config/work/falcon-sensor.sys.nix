@@ -1,4 +1,4 @@
-{ config, pkgs, myHostname, ... }:
+{ config, pkgs, myHostname, lib, ... }:
 let
   falcon = pkgs.callPackage ../../customs/falcon-sensor.nix { };
   cidPath = config.sops.secrets.falcon.path;
@@ -8,7 +8,7 @@ let
     ln -sf ${falcon}/opt/CrowdStrike/* /opt/CrowdStrike
     ${pkgs.bash}/bin/bash -c "${falcon}/opt/CrowdStrike/falconctl -s --cid=$(cat ${cidPath}) -f --trace=debug"
   '';
-in if myHostname == "engrit" then {
+in lib.optionalAttrs (myHostname == "engrit") {
   systemd.services.falcon-sensor = {
     enable = true;
     description = "CrowdStrike Falcon Sensor";
@@ -28,4 +28,4 @@ in if myHostname == "engrit" then {
     wantedBy = [ "multi-user.target" ];
     environment.LD_LIBRARY_PATH = "${pkgs.openssl.out}/lib:${pkgs.glibc.out}/lib:${pkgs.zlib.out}/lib:${pkgs.libnl.out}/lib";
   };
-} else {}
+}

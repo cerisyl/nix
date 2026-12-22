@@ -1,5 +1,5 @@
-{ pkgs, myHostname, ... }:
-if (myHostname != "engrit") then {
+{ pkgs, lib, myHostname, ... }:
+lib.optionalAttrs (myHostname != "engrit") {
   services.deluge = {
     enable        = true;
     declarative   = true;
@@ -18,4 +18,4 @@ if (myHostname != "engrit") then {
       "utpex"                     = false;
     };
   };
-} else {}
+}
