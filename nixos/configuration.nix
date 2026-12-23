@@ -96,7 +96,7 @@ in {
         shell         = pkgsUnstable.zsh;
         extraGroups   = [
           "wheel" "input" "networkmanager" "share" ]
-          ++ lib.optional (pkgMap ? "deluge") "deluge"
+          ++ lib.optional (pkgMap ? "deluge-gtk") "deluge"
           ++ lib.optional (pkgMap ? "jellyfin") "jellyfin"
           ++ lib.optional (pkgMap ? "qemu_full") "libvirtd";
         openssh.authorizedKeys.keys = [

@@ -5,7 +5,7 @@ lname |   | fastfetch
 lname | * | fd
 lname | * | fzf
 lname | * | git
-lname | * | git-annex
+lname |   | git-annex
 lna.e | * | git-lfs
 lname |   | home-manager
 lname |   | killall
@@ -60,12 +60,11 @@ ln... |   | reaper
 
 # dev : Development tools.
 lna.e | * | bun
-lna.e | * | docker
+..a.. |   | forgejo
 ln..e | * | google-lighthouse
 lna.e |   | nil
 lna.e |   | nixd
 ln..e | * | nodejs_26
-..a.. | * | postgresql_18 |-> gogs
 ln... |   | python311 |-> 9ornull
 lna.e |   | python314
 lna.e | * | vscodium-fhs
