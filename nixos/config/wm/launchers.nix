@@ -1,6 +1,7 @@
 { myHostname, homedir, lib, libutils, ... }: let
   removeLaunchers = [
     "btop"
+    "com.discord.libdiscord"
     "cups"
     "kitty"
     "micro"
@@ -88,7 +89,6 @@
 
   # Misc
   codeSync = "${homedir}/sync/main/code";
-  discordArgs = "--enable-blink-features=MiddleClickAutoscroll --disable-smooth-scrolling";
 
   custom = init: name: filename: exec: icon: { inherit init name filename exec icon; };
   customLaunchers = [
@@ -119,7 +119,7 @@
     #(custom "ln..e"   "Tauon"                 "tauonmb"                         "tauon"                                                 "ceri-music")
     (custom "lname"   "VLC Media Player"      "vlc"                             true                                                    "ceri-media")
     # soc
-    (custom "ln..."   "Discord"               "discord"                         "discord ${discordArgs}"                                "ceri-cord")
+    (custom "ln..."   "Discord"               "discord"                         "discord-phoenix"                                       "ceri-cord")
     # tools
     (custom "ln..e"   "Word"                  "writer"                          "libreoffice --writer"                                  "ceri-word")
     (custom "ln..e"   "Excel"                 "calc"                            "libreoffice --calc"                                    "ceri-excel")
