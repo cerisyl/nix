@@ -108,7 +108,7 @@ l.a.. |   | openssh
 l.a.. |   | samba
 
 # soc: Social media + other messaging programs.
-ln... | * | discord
+#ln... | * | discord
 ln... | * | telegram-desktop
 
 # tools: Mixed tools + utilities; typically lesser-used.

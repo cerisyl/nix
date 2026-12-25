@@ -8,7 +8,7 @@
     # extra programs + home-manager
     sops-nix.url = "github:Mic92/sops-nix";
     nixcord = {
-      url = "github:KaylorBen/nixcord";
+      url = "github:4evy/nixcord";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zmod = {

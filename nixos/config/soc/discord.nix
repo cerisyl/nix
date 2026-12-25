@@ -1,15 +1,45 @@
-{ pkgMap, lib, ... }:
-lib.optionalAttrs (pkgMap ? "vesktop") {
+{ myHostname, lib, ... }:
+lib.optionalAttrs (myHostname == "lux" || myHostname == "nova") {
   programs.nixcord = {
     enable = true;
-
-    discord.enable = false;
-    vesktop = {
-      enable  = true;
-      package = pkgMap.vesktop;
+    discord.phoenix = {
+      enable = true;
+      clientMod = "sunbird";
     };
-
-    #quickCss = builtins.readFile (getThemeFile "discord.css");
+    config.plugins.sunbird = {
+      call-timer.enable           = true;
+      clear-urls.enable           = true;
+      disable-call-idle.enable    = true;
+      favorite-anything.enable    = true;
+      fix-embeds.enable           = true;
+      gif-paste.enable            = true;
+      hide-composer-buttons.enabl = true;
+      #mention-avatars.enable      = true;
+      more-quick-reactions.enable = true;
+      no-ads.enable               = true;
+      no-f1.enable                = true;
+      no-profile-themes.enable    = true;
+      no-reply-mention.enable     = true;
+      no-telemetry.enable         = true;
+      pin-dms.enable              = true;
+      platform-indicators.enable  = true;
+      preview-message.enable      = true;
+      read-all.enable             = true;
+      reverse-image-search.enable = true;
+      send-timestamps.enable      = true;
+      valid-user.enable           = true;
+      view-icons.enable           = true;
+      fakenitro = {
+        enable                    = true;
+        enableAppearanceBypass    = false;
+        enableStreamQualityBypass = false;
+      };
+      keyword-notify = {
+        enable    = true;
+        keywords  = "/ceri(ng|streams)?/i";
+        scope     = "all";
+      };
+    };
 
     #config = {
     #  useQuickCss = true;
