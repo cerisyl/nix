@@ -59,6 +59,21 @@
       then { name = entry.pkg; value = pkgs.callPackage ./customs/${entry.pkg}.nix {}; }
     else { name = entry.pkg; value = libutils.getAttrByStr pkgs entry.pkg; }
   ) enabledPkgs);
+
+  # Default sops object (for system/vs. home-manager imports)
+  sopsConfig = {
+    defaultSopsFile   = ../secrets/secrets.yaml;
+    defaultSopsFormat = "yaml";
+    age.keyFile       = "/home/ceri/.config/sops/age/keys.txt";
+    secrets = {
+      samba           = {};
+      listenbrainz    = {};
+      falcon          = {};
+      "nanachi/ip"    = {};
+      "nanachi/token" = {};
+    };
+  };
+
 in {
   # Main params
   networking.hostName = myHostname;
@@ -74,18 +89,7 @@ in {
   ] ++ import ./config { role = "system"; };
 
   # Sops secrets config/import
-  sops = {
-    defaultSopsFile   = ../secrets/secrets.yaml;
-    defaultSopsFormat = "yaml";
-    age.keyFile       = "/home/ceri/.config/sops/age/keys.txt";
-    secrets = {
-      samba           = {};
-      listenbrainz    = {};
-      falcon          = {};
-      "nanachi/ip"    = {};
-      "nanachi/token" = {};
-    };
-  };
+  sops = sopsConfig;
 
   # Users
   programs.zsh.enable = true;
@@ -121,6 +125,7 @@ in {
     users.ceri = {
       home.stateVersion  = "24.11";
       imports = import ./config/default.nix { role = "home"; };
+      sops = sopsConfig;
     };
     # Packages, etc.
     extraSpecialArgs = {
