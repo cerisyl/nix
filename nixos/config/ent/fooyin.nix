@@ -2,9 +2,9 @@
 lib.optionalAttrs (pkgMap ? "fooyin") {
   home.file.".config/fooyin/layouts/${theme}.fyl".source = (getThemeFile "fooyin.fyl");
   home.activation.fooyinConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    config="${homedir}/.config/fooyin.conf"
+    config="${homedir}/.config/fooyin/fooyin.conf"
     if [ ! -f "$config" ]; then
-      mkdir -p "${homedir}/.config"
+      mkdir -p "${homedir}/.config/fooyin"
     fi
     cat > "$config" << EOF
       [General]
@@ -165,5 +165,6 @@ lib.optionalAttrs (pkgMap ? "fooyin") {
       Mode=7
       NumSamples=4096
       ShowCursor=true
+    EOF
   '';
 }
