@@ -6,9 +6,21 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     # extra programs + home-manager
-    sops-nix.url = "github:Mic92/sops-nix";
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # extra programs
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nixcord = {
       url = "github:4evy/nixcord";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    craftapps = {
+      url = "github:olafkfreund/nix-craftapps";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     zmod = {
@@ -19,17 +31,9 @@
       url = "github:mangoafterdawn/Datum-ITGm";
       flake = false;
     };
-    craftapps = {
-      url = "github:olafkfreund/nix-craftapps";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, zmod, datum, craftapps, home-manager, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, sops-nix, craftapps, zmod, datum, ... }@inputs:
   let
     system = "x86_64-linux";
     defHost = myHostname: let
@@ -51,6 +55,7 @@
           home-manager.sharedModules = [ 
             inputs.nixcord.homeModules.nixcord
             inputs.craftapps.homeManagerModules.default
+            inputs.sops-nix.homeManagerModules.sops
           ];
           system.configurationRevision = self.rev or null;
           system.nixos.label =

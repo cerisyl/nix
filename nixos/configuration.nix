@@ -80,6 +80,7 @@ in {
     age.keyFile       = "/home/ceri/.config/sops/age/keys.txt";
     secrets = {
       samba           = {};
+      listenbrainz    = {};
       falcon          = {};
       "nanachi/ip"    = {};
       "nanachi/token" = {};
