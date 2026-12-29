@@ -78,17 +78,8 @@
   hostID = libutils.getHostId myHostname;
 
   # Shortened command/helpers for launchers
-  # GPU command stuff
-  gpuShPath = "${homedir}/.nix/extra/zshfx/gpu";
-  gpuCmd = cmd: (if myHostname == "lux"
-    then ''sh -c "sh ${gpuShPath} run ${cmd};"''
-    else cmd);
-
-  # Shortcut to play sounds while running a command
-  srun = (sound: (cmd: ''sh -c "canberra-gtk-play -i ${sound} && ${cmd}"''));
-
-  # Misc
-  codeSync = "${homedir}/sync/main/code";
+  srun      = (sound: (cmd: ''sh -c "canberra-gtk-play -i ${sound} && ${cmd}"''));
+  codeSync  = "${homedir}/sync/main/code";
 
   custom = init: name: filename: exec: icon: { inherit init name filename exec icon; };
   customLaunchers = [
@@ -106,15 +97,15 @@
     (custom ".n.me"   "Suspend"               "suspend"                         (srun "desktop-logout" "systemctl suspend")             "ceri-suspend")
     (custom ".n.me"   "Hibernate"             "hibernate"                       (srun "desktop-logout" "systemctl hibernate")           "ceri-hibernate")
     # create
-    (custom "l...."   "Blender"               "blender"                         (gpuCmd "blender %f")                                   true)
+    (custom "l...."   "Blender"               "blender"                         "blender %f"                                            true)
     (custom "ln..."   "Fade In"               "fadein"                          "fadein %f"                                             "fade-in")
-    (custom "ln..."   "Kdenlive"              "org.kde.kdenlive"                (gpuCmd "kdenlive")                                     "ceri-kden")
+    (custom "ln..."   "Kdenlive"              "org.kde.kdenlive"                "kdenlive"                                              "ceri-kden")
     (custom "ln..."   "OBS Studio"            "com.obsproject.Studio"           "obs"                                                   "ceri-obs")
     # ent
     (custom "lnam."   "Deluge"                "deluge"                          true                                                    "ceri-deluge")
     (custom "ln..."   "Dolphin Emulator"      "dolphin-emu"                     true                                                    true)
-    (custom "ln..."   "ITGmania"              "itgmania"                        (gpuCmd "itgmania")                                     "ceri-itg")
-    (custom "ln..."   "Minecraft"             "org.prismlauncher.PrismLauncher" (gpuCmd "prismlauncher")                                "ceri-mc")
+    (custom "ln..."   "ITGmania"              "itgmania"                        "itgmania"                                              "ceri-itg")
+    (custom "ln..."   "Minecraft"             "org.prismlauncher.PrismLauncher" "prismlauncher"                                         "ceri-mc")
     (custom "ln..."   "Steam"                 "steam"                           true                                                    "ceri-steam")
     #(custom "ln..e"   "Tauon"                 "tauonmb"                         "tauon"                                                 "ceri-music")
     (custom "lname"   "VLC Media Player"      "vlc"                             true                                                    "ceri-media")
@@ -154,19 +145,11 @@
     '';
   }) filteredCustoms);
 
-  # Windows 11 command (command varies by host)
-  win11Cmd = {
-    lux     = ''sh -c "sh ${gpuShPath} vm; virsh --connect qemu:///system start win11; looking-glass-client -s -m 97 -F;"'';
-    nova    = "virt-manager --connect qemu:///system --show-domain-console win11";
-    astore  = "virt-manager --connect qemu:///system --show-domain-console win11";
-    engrit  = "remmina /home/ceri/.local/share/remmina/win11.remmina";
-    vm      = "virt-manager --connect qemu:///system --show-domain-console win11";
-  };
   winLauncher = ''
     [Desktop Entry]
     Name=Windows 11
     Type=Application
-    Exec=${win11Cmd.${myHostname}}
+    Exec=${if myHostname == "engrit" then "remmina /home/ceri/.local/share/remmina/win11.remmina" else "virt-manager --connect qemu:///system --show-domain-console win11"}
     Icon=ceri-win
     ${if myHostname == "astore" then "NoDisplay=true" else ""}
   '';

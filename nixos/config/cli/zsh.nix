@@ -40,7 +40,7 @@
       zinit snippet OMZL::functions.zsh
       zinit snippet OMZL::termsupport.zsh
       zinit snippet OMZP::extract
-      #zinit snippet OMZP::git <- clashes with gpu command
+      zinit snippet OMZP::git # clashes with gpu command. disable if needed
       zinit snippet OMZP::gitignore
       zinit snippet OMZP::tldr
       zinit snippet OMZP::sudo
@@ -118,9 +118,9 @@
       homelog     = "journalctl -xe --unit home-manager-ceri";
 
       # Virtual machine + GPU management
-      looking-glass = "looking-glass-client -s -m 97 -F";
-      lg      = "looking-glass";
-      win11   = ''gpu vm && virsh --connect qemu:///system start "win11" && lg'';
+      #looking-glass = "looking-glass-client -s -m 97 -F";
+      #lg      = "looking-glass";
+      win11   = ''virsh --connect qemu:///system start "win11" && lg'';
 
       # Python
       py        = "python";

@@ -150,6 +150,7 @@ in {
 
   # Define packages
   nixpkgs.config.allowUnfree  = true;
+  nixpkgs.config.nvidia.acceptLicense = true;
   environment.systemPackages  = systemPkgs;
 
   # Allow dynamically linked executables
